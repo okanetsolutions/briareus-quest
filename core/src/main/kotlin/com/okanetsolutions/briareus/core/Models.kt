@@ -106,6 +106,9 @@ data class Session(val raw: JsonObject) {
     val provider: String get() = raw.str("provider").orEmpty()
     val model: String get() = raw.str("model").orEmpty()
     val effort: String get() = raw.str("effort").orEmpty()
+
+    /** What it was started for: `chat`, or an errand's id. */
+    val activity: String get() = raw.str("activity").orEmpty()
     val branch: String? get() = raw.nonEmpty("branch")
     val error: String? get() = raw.nonEmpty("error")
     val lastText: String? get() = raw.nonEmpty("lastText")
@@ -117,7 +120,9 @@ data class Session(val raw: JsonObject) {
     val parentId: String? get() = raw.nonEmpty("parentId")
     val createdAt: Instant? get() = parseTime(raw.str("createdAt"))
     val endedAt: Instant? get() = parseTime(raw.str("endedAt"))
-    val pullNumber: Int? get() = raw.obj("prStatus")?.int("number")
+
+    /** Its pull request: one started on it knows its number before the server has read where it stands. */
+    val pullNumber: Int? get() = raw.obj("prStatus")?.int("number") ?: raw.int("startedOnPr")
     val pullUrl: String? get() = raw.obj("prStatus")?.nonEmpty("url")
     val serveUrl: String? get() = raw.array("serveLinks")?.filterIsInstance<JsonObject>()?.firstNotNullOfOrNull { it.nonEmpty("url") }
     val browserOn: Boolean get() = raw.obj("browser") != null

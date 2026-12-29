@@ -89,6 +89,17 @@ data class Board(val repo: String, val pulls: List<PullRow>, val syncedAt: Insta
 
 /** An errand that can run on a pull request (`GET /actions`): a review, QA, a test sheet. */
 data class Errand(val id: String, val label: String, val hint: String?, val inputLabel: String?, val inputRequired: Boolean) {
+    /** What its button says while it runs, or null for an errand that may run more than once at a time. */
+    val underWayLabel: String?
+        get() = when (id) {
+            "review" -> "Reviewing…"
+            "implement-feedback" -> "Implementing…"
+            else -> null
+        }
+
+    /** The one of a pull request's [runs] that is at it now, which its button opens instead of starting another. */
+    fun underWay(runs: List<Session>): Session? = if (underWayLabel == null) null else runs.firstOrNull { it.isActive && it.activity == id }
+
     companion object {
         fun list(o: JsonObject): List<Errand> = o.objects("actions").mapNotNull { a ->
             val id = a.nonEmpty("id") ?: return@mapNotNull null

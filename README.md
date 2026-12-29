@@ -23,7 +23,7 @@ A Meta Quest client for [Briareus](https://github.com/nadinyamaui/briareus), the
 - Renders agent replies as Markdown: headings, paragraphs, bullet, numbered and task lists, quotes, code blocks with a copy button, tables, rules, bold, italic, strikethrough, inline code and links. Text is selectable.
 - Starts conversations on a chosen project, branch, provider, model and effort, or on the project default.
 - Sends follow-ups (into the running turn or the queue, as the server decides), takes back queued messages, attaches files, stops, closes, reopens and deletes sessions, and opens the pull request in the browser beside it and ▶ Run's preview in a panel of its own.
-- Shows each project's open pull requests, as the dashboard's Pull requests tab does: checks, assignees, author, branch, labels, stacks and linked issues, filtered by author or label. Each one serves its branch (▶ Run), runs the project's errands (code review, QA, feedback and the rest, with the recommended one highlighted), merges, and opens the conversations already run on it. A pull request opens to its description, checks, reviews, linked issues and commits.
+- Shows each project's open pull requests, as the dashboard's Pull requests tab does: checks, assignees, author, branch, labels, stacks and linked issues, filtered by author or label. Each one serves its branch (▶ Run), runs the project's errands (code review, QA, feedback and the rest, with the recommended one highlighted, and a review or its feedback under way opened instead of started again), merges, and opens the conversations already run on it. A pull request opens to its description, checks, reviews, linked issues and commits.
 
 **Connection**
 

@@ -58,6 +58,19 @@ class PullsTest {
         assertTrue(errands[1].inputRequired)
     }
 
+    @Test fun anErrandUnderWayIsTheRunAtItNow() {
+        fun run(id: String, activity: String, status: String) = Session(json("""{"id":"$id","activity":"$activity","status":"$status"}"""))
+        fun errand(id: String) = Errand(id, id, null, null, false)
+        val runs = listOf(
+            run("1", "implement-feedback", "idle"), run("2", "implement-feedback", "running"), run("3", "review", "closed"), run("4", "fix-checks", "running"),
+        )
+        assertEquals("2", errand("implement-feedback").underWay(runs)?.id)
+        assertNull(errand("review").underWay(runs))
+        assertEquals("5", errand("review").underWay(runs + run("5", "review", "preparing"))?.id)
+        // Another errand is offered again while one runs.
+        assertNull(errand("fix-checks").underWay(runs))
+    }
+
     @Test fun readsTheOverview() {
         val pr = PullOverview.parse(
             json(
