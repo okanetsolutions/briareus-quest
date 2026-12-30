@@ -44,6 +44,7 @@ class ModelsTest {
         assertTrue(s(""""status":"interrupted"""").isClosed)
         assertEquals("Untitled conversation", Session(json("""{"id":"s","title":" "}""")).title)
         assertEquals(42, s(""""prStatus":{"number":42,"url":"u"}""").pullNumber)
+        assertEquals(42, s(""""prStatus":null,"startedOnPr":42""").pullNumber)
         assertEquals("https://x", s(""""serveLinks":[{"url":"https://x"}]""").serveUrl)
         assertNull(Session.parse(json("""{"title":"no id"}""")))
     }

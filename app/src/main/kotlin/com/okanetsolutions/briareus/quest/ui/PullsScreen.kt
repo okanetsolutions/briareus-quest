@@ -288,7 +288,11 @@ private fun PullActions(store: Store, repo: String, number: Int, recommended: St
 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
         if (store.can("serve_pull")) ActionButton("▶ Run", enabled = !busy) { pending = PendingAction.Serve }
-        if (store.can("action")) errands.forEach { e -> ActionButton(e.label, enabled = !busy, highlighted = e.id == recommended) { pending = PendingAction.Run(e) } }
+        if (store.can("action")) errands.forEach { e ->
+            val underWay = e.underWay(runs)
+            if (underWay == null) ActionButton(e.label, enabled = !busy, highlighted = e.id == recommended) { pending = PendingAction.Run(e) }
+            else TextButton(onClick = { onPane(Pane.Open(underWay.id)) }) { Text(e.underWayLabel.orEmpty(), color = p.accent) }
+        }
         if (store.can("merge_pull") && store.can("pull")) ActionButton("↳ Merge", enabled = !busy) { pending = PendingAction.Merge }
         if (busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
         if (runs.isNotEmpty()) TextButton(onClick = { onPane(Pane.Open(runs.first().id)) }) {
