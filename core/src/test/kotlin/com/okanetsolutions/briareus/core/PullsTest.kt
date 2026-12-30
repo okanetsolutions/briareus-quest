@@ -71,6 +71,13 @@ class PullsTest {
         assertNull(errand("fix-checks").underWay(runs))
     }
 
+    @Test fun onlyAReviewIsOverWhenItWaitsForAnAnswer() {
+        fun asked(activity: String) = Session(json("""{"id":"1","activity":"$activity","status":"idle","awaitingAnswer":true}"""))
+        fun errand(id: String) = Errand(id, id, null, null, false)
+        assertEquals("1", errand("implement-feedback").underWay(listOf(asked("implement-feedback")))?.id)
+        assertNull(errand("review").underWay(listOf(asked("review"))))
+    }
+
     @Test fun readsTheOverview() {
         val pr = PullOverview.parse(
             json(
